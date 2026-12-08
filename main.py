@@ -140,14 +140,16 @@ def mostrar_clima():
 def mostrar_dolar():
     titulo("COTAÇÃO DO DÓLAR")
 
-    dados = buscar_json("https://api.frankfurter.dev/v1/latest?base=USD&symbols=BRL", 3600)
+    # sem chave, a AwesomeAPI guarda a resposta por 1 minuto
+    dados = buscar_json("https://economia.awesomeapi.com.br/json/last/USD-BRL", 60)
 
     try:
-        cotacao = dados["rates"]["BRL"]
-        data = datetime.strptime(dados["date"], "%Y-%m-%d")
+        dolar = dados["USDBRL"]
+        cotacao = float(dolar["bid"])  # a API devolve os números como texto
+        data = datetime.strptime(dolar["create_date"], "%Y-%m-%d %H:%M:%S")
 
         print(f"US$ 1 = R$ {formatar_br(cotacao)}")
-        print(f"Data da cotação: {data:%d/%m/%Y}")
+        print(f"Cotação de: {data:%d/%m/%Y às %H:%M}")
 
         print("\nConversões:")
 
